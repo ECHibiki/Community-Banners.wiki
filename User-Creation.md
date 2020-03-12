@@ -1,0 +1,1 @@
+User creation is a simple method without email so that users are not drawn too heavily into their identities. It makes you of BCrypt hashing methods to store data in a user database. IPs are attached to individual banners, but could be hashed easily if you make the modifications. The name associated with a banner however, is the only publicly accessible information.
