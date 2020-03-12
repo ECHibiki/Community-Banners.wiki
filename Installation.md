@@ -1,12 +1,29 @@
-Your system should have composer and npm installed, but if you don't have a lot of memory on your VPS chances are you're going to SCP in the dependencies anyways.
+In addition to what's written on the readme, NGINX server configuration could be done like this, assuming you have a letsencrypt SSL cert.
 
-in any case setting up the project requires you to configure the .env file from the .env.example file. This allows you to give Laravel information on your database. <br/>
-```php artisan key:generate``` <br/>
-```php artisan link:storage``` <br/>
-```php artisan migrate``` <br/>
+```
+banners
+server{
+	add_header Connection "keep-alive";
 
-in this order will put your secret key into .env, create a link between the storage directory and public files, and generate the SQL tables. It's in the plans to condense this into a single run-able file.
+         listen 443;
+         listen [::]:443;
 
-Currently you will need to use ```npm install``` since certain javascript details are system specific.
+        server_name banners.kissu.moe;
+	location /{
+		proxy_set_header X-Real-IP  $remote_addr;
+		proxy_set_header X-Forwarded-For $remote_addr;
+		proxy_set_header Host $host;
+		proxy_pass http://127.0.0.1:8000;
+                proxy_http_version 1.1;
+                proxy_set_header Upgrade $http_upgrade;
+                proxy_set_header Connection 'upgrade';
+                proxy_set_header Host $host;
+                proxy_cache_bypass $http_upgrade;
+	}
+    ssl_certificate /etc/letsencrypt/live/kissu.moe/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/kissu.moe/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+}
 
-More details to come at v1.3
+```
