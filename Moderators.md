@@ -21,7 +21,7 @@ In addition to this, when a user is banned and creates a new account he will sti
 
 ## Things it doesn't have
 ### IP Bans
-If you wish to ban subnet or do an IP ban then you should set up NGINX and do it in the conf.d/default file.
+If you wish to ban subnet or do an IP ban then you should set up NGINX and do it in the server block
 ```
 deny 1.2.3.4;
 deny 91.212.45.0/24;
