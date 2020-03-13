@@ -18,3 +18,12 @@ Given that most people know how to switch IPs, delete cookies and modify local s
 ### Shadow Realm(AKA Shadow Banning)
 If the .env option ```ALLOW_BANNED_USER_POOL``` is set to true, then when an abuser is given a softban they are put into a separate group with other banned users. In /all they may see other banned poster's banners, but normal users can not. If this flag is disabled then soft-banned users will be isolated from one another.
 In addition to this, when a user is banned and creates a new account he will still be able to see any banners under his IP address. This is done as a way to hopefully further confuse the abuser who will never be able to tell weather his spam is coming through without doing an IP change. In effect, the shadow ban makes the abuser have to work harder to verify that he's having an impact.
+
+## Things it doesn't have
+### IP Bans
+If you wish to ban subnet or do an IP ban then you should set up NGINX and do it in the conf.d/default file.
+```
+deny 1.2.3.4;
+deny 91.212.45.0/24;
+deny 91.212.65.0/24;
+```
